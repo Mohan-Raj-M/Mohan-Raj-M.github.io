@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohan Raj M · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cinematic, confident — an SAP full-stack developer's studio-grade calling card
+   IDEA: a film title sequence; the hero is pinned while a glowing integration core turns, the journey line draws itself as you scroll
+   PICTURE: canvas sphere of nodes and data pulses in crimson light; a crimson-to-orange career line through the middle of the page
+   COLOUR and TYPE: near-black, crimson/magenta glow, orange action pills; Plus Jakarta Sans 800 + 400
+   LAYOUT: pinned hero → about + counters → marquee → journey timeline → work cards → awards → skills bento → education → CTA → footer */
+:root{color-scheme:dark;--bg:#0b0709;--bg2:#120a0e;--card:#1a1015;--ink:#fff;--mute:#bfb3b8;--glow:#c2185b;--or:#ff5a1f;--line:#2b1c22}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,52px)}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+.band{padding:clamp(64px,9vw,120px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{color:var(--or);font-weight:500;font-size:15px;margin:0 0 12px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 8px 0 20px;border-radius:999px;background:#fff;color:#111;font-weight:700;text-decoration:none;font-size:15px;border:0;cursor:pointer;transition:transform .25s}
+.pill i{width:32px;height:32px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-style:normal;color:#fff;transition:transform .3s}
+.pill:hover i{transform:rotate(45deg)}
+.pill.o{background:var(--or);color:#fff}.pill.o i{background:#fff;color:var(--or)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.spot{position:relative;overflow:hidden}.spot::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,90,31,.14),transparent 60%)}.spot:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.bar i{width:var(--v)!important}}
+</style>
+</head>
+<body>
+
+<style>
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--glow),var(--or));z-index:40}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;background:radial-gradient(circle,rgba(194,24,91,.12),transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:rgba(11,7,9,.8);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;text-decoration:none}.logo b{color:var(--or)}
+.links{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.links a{text-decoration:none;color:var(--mute);font-size:14px;padding:8px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+.links a:hover{color:#fff}.links a.on{background:#fff;color:#111}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:35;background:rgba(11,7,9,.96);backdrop-filter:blur(10px);display:none;flex-direction:column;justify-content:center;padding:32px max(5vw,16px);gap:6px}
+.sheet.open{display:flex}.sheet a{font-size:34px;font-weight:800;text-decoration:none;padding:6px 0}
+.sheet button{position:absolute;top:16px;right:max(5vw,16px)}
+@media(max-width:860px){.links,.navcta{display:none}.menu{display:block}}
+</style>
+<div id="prog" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top">Mohan Raj<b>.</b></a>
+<div class="links" id="links"><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#opensource">Open source</a></div>
+<a class="pill navcta mag" href="#contact">Get in touch <i aria-hidden="true">↗</i></a>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button></div></nav>
+<div class="sheet" id="sheet"><button class="menu" id="close" aria-label="Close menu" style="display:block">✕</button><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Work</a><a href="#awards">Awards</a><a href="#skills">Skills</a><a href="#opensource">Open source</a><a href="#contact" style="color:var(--or)">Get in touch ↗</a></div>
+
+<style>
+.hero{height:230vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 70% at 62% 55%,#7a1238 0%,#3a0a1d 38%,var(--bg) 75%)}
+#core{position:absolute;inset:0;width:100%;height:100%}
+.hx{position:relative;z-index:2;height:100%;max-width:1240px;margin:0 auto;padding:110px max(5vw,16px) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:24px}
+.hx h1{font-size:clamp(46px,7.4vw,96px)}
+.hx h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}.hx h1 .w>span{display:inline-block;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.hx .sub{display:block;font-size:clamp(18px,2vw,24px);font-weight:500;color:var(--mute);margin-top:16px;min-height:1.5em}
+.cur{display:inline-block;width:2px;height:1em;background:var(--or);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:16px}
+.avail b{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}@keyframes ping{70%{box-shadow:0 0 0 8px rgba(61,220,132,0)}}
+.tag{align-self:center;justify-self:end;max-width:340px;text-align:right}
+.tag b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin-bottom:10px}
+.tag p{margin:0;color:var(--mute);font-size:15px}
+.svc{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;font-size:14px}
+.svc span{color:var(--or);font-weight:700;margin-right:6px}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.hint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+.me{position:absolute;inset:0;z-index:1;perspective:1100px;pointer-events:none}
+.me .rig{position:absolute;left:52%;bottom:0;height:min(calc(100vh - 150px),620px);aspect-ratio:800/875;max-width:44vw;bottom:70px;transform:translateX(-50%);transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55)) drop-shadow(0 0 40px rgba(194,24,91,.35));transform:translateZ(40px);animation:rise 1.2s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateZ(40px) translateY(60px)}}
+.me .ring{position:absolute;left:50%;top:-4%;width:80%;aspect-ratio:1;transform:translateX(-50%) translateZ(-60px);border-radius:50%;border:1px solid rgba(255,138,101,.35);box-shadow:0 0 80px rgba(255,90,31,.25),inset 0 0 60px rgba(194,24,91,.3)}
+.chip{position:absolute;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(26,16,21,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:bob 5s ease-in-out infinite}
+.chip b{color:var(--or)}
+.c2{right:-8%;top:8%;transform:translateZ(80px);animation-delay:-1.5s}.c3{right:-16%;top:64%;transform:translateZ(130px);animation-delay:-3s}
+@keyframes bob{50%{translate:0 -10px}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.stack span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;padding:8px 14px 8px 10px;border-radius:999px;background:rgba(26,16,21,.65);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);transition:border-color .25s,transform .25s}
+.stack span:hover{border-color:var(--or);transform:translateY(-2px)}
+.stack svg{width:20px;height:20px;flex:none}
+.hx h1,.hx .kick,.hx .sub,.tag{text-shadow:0 2px 24px rgba(11,7,9,.8)}
+@media(max-width:760px){.me .rig{max-width:92vw;height:min(52vh,420px);left:50%;bottom:120px;opacity:.6}.chip{display:none}.hx{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-top:96px}.tag{justify-self:start;text-align:left;align-self:end}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{height:180vh}.hint{display:none}}
+</style>
+<header class="hero" id="top"><div class="stage">
+<canvas id="core" aria-hidden="true"></canvas>
+<div class="me" aria-hidden="true"><div class="rig" id="rig"><div class="ring"></div><img src="face.webp" alt=""></div></div>
+<div class="hx" id="hx">
+<div style="align-self:center"><p class="kick">Hey, I'm Mohan Raj M</p>
+<h1><span class="w"><span>SAP Full</span></span> <span class="w"><span style="animation-delay:.12s">Stack</span></span> <span class="w"><span style="animation-delay:.24s">Developer</span></span></h1>
+<span class="sub"><span id="typed">PI/PO · CPI · ABAP · UI5</span><span class="cur"></span></span><div class="stack" aria-label="Core technologies">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a65" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h4M7 14h7"/></svg>SAP</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a65" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>React.js</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a65" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 19h2"/></svg>React Native</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a65" stroke-width="2"><path d="M12 2l9 5v10l-9 5-9-5V7z"/></svg>Node.js</span>
+</div></div>
+<div class="tag"><b>Great integrations should feel invisible.</b><p>From ABAP core to CPI iFlows to Fiori and mobile — I connect SAP to the way people actually work.</p></div>
+<div class="svc"><div><span>01</span>PI/PO → CPI migration</div><div><span>02</span>ABAP, RAP &amp; Clean Core</div><div><span>03</span>UI5 &amp; Fiori apps</div><div><span>04</span>BTP mobile (MDK)</div></div>
+</div>
+<div class="hint" aria-hidden="true"></div>
+</div></header>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.intro p{color:var(--mute);margin:0 0 22px;font-size:17px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:48px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.stat b{display:block;font-size:clamp(34px,4vw,52px);font-weight:800;line-height:1;background:linear-gradient(120deg,#fff,#ffb199);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:14px}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--bg2);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font-size:clamp(22px,3vw,34px);font-weight:800;color:#3d2a32}
+.mq span:nth-child(3n+1){color:#fff}.mq em{font-style:normal;color:var(--or)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="about"><div class="wrap">
+<div class="intro">
+<div class="rv"><p class="kick">Behind the code</p><h2>Building SAP solutions that make business simpler</h2></div>
+<div class="rv"><p>Senior SAP Technical Consultant at KaarTech with 5+ years across implementation and support projects in Qatar, Saudi Arabia, the UAE, Bahrain and Oman. I specialise in SAP PI/PO and CPI — including PI/PO to CPI migration, SuccessFactors and e-invoicing (ZATCA, Qatar GTA) — backed by ABAP, RAP, CDS, OData, UI5, Fiori and BTP MDK.</p>
+<a class="pill o mag" href="#journey">Follow my journey <i aria-hidden="true">↓</i></a></div>
+</div>
+<div class="stats"><div class="stat rv spot"><b data-n="5">0</b><span>years as an SAP consultant</span></div><div class="stat rv spot"><b data-n="10" data-s="">0</b><span>enterprise SAP projects</span></div><div class="stat rv spot"><b data-n="45">0</b><span>custom WRICEF objects on one rollout</span></div><div class="stat rv spot"><b data-n="2" data-s="">0</b><span>national e-invoicing mandates</span></div></div>
+</div></section>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.jhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.chap{display:flex;gap:6px;flex-wrap:wrap}
+.chap a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);min-height:40px;display:inline-flex;align-items:center;transition:all .3s}
+.chap a.on{background:var(--or);border-color:var(--or);color:#fff}
+.tl{position:relative;max-width:1100px;margin:0 auto}
+.rail,.fill{position:absolute;left:50%;top:0;width:2px;margin-left:-1px}
+.rail{bottom:0;background:var(--line)}
+.fill{height:0;background:linear-gradient(var(--glow),var(--or));box-shadow:0 0 14px rgba(255,90,31,.6)}
+.fill::after{content:"";position:absolute;bottom:-6px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--or);box-shadow:0 0 18px 4px rgba(255,90,31,.7)}
+.st{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;margin-bottom:72px}
+.st:last-child{margin-bottom:0}
+.dot{position:absolute;left:50%;top:26px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:2px solid #4a3039;transition:all .5s;z-index:2}
+.st.on .dot{border-color:var(--or);background:var(--or);box-shadow:0 0 0 6px rgba(255,90,31,.18);transform:scale(1.15)}
+.yr{position:absolute;left:50%;top:18px;font-size:clamp(56px,7vw,92px);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px #3a2630;transition:-webkit-text-stroke-color .5s}
+.st.on .yr{-webkit-text-stroke-color:rgba(255,90,31,.55)}
+.st:nth-child(odd) .yr{margin-left:56px}.st:nth-child(even) .yr{right:50%;left:auto;margin-right:56px}
+.jc{grid-column:1;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),border-color .4s;opacity:.25;transform:translateX(-36px)}
+.st:nth-child(even) .jc{grid-column:2;transform:translateX(36px)}
+.st.on .jc{opacity:1;transform:none;border-color:#43242f}
+.jc .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.when{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#2a1820;color:#ffb199;white-space:nowrap}
+.loc{font-size:13px;color:var(--mute)}
+.jc .no{font-size:13px;color:var(--or);font-weight:700}
+.jc h3{font-size:24px;font-weight:800;margin:4px 0 14px}
+.co{color:var(--mute);margin:0 0 14px;font-size:15px}
+.cob{display:flex;align-items:center;gap:12px}.head{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}.head b{display:block;font-size:16px}.head small{color:var(--mute);font-size:13px}.head .now{margin-left:auto}.kt{width:48px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;flex:none;padding:5px;box-shadow:0 4px 14px rgba(0,0,0,.35)}.kt img{width:100%;height:100%;object-fit:contain}
+.hl{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,90,31,.08);border:1px solid rgba(255,90,31,.2);font-size:15px;margin-bottom:14px}
+.hl i{font-style:normal;color:var(--or)}
+.jc ul{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}.jc li{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:#26161d;color:var(--mute)}
+.now{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3ddc84}
+@media(max-width:860px){.rail,.fill{left:9px}.dot{left:9px}.st{grid-template-columns:minmax(0,1fr);gap:0;padding-left:40px;margin-bottom:40px}.st .jc,.st:nth-child(even) .jc{grid-column:1;transform:translateY(24px)}.yr{display:none}}
+</style>
+<section class="band" id="journey"><div class="wrap">
+<div class="jhead"><div class="rv"><p class="kick">Experience</p><h2>The journey so far</h2><p class="co" style="margin-top:14px;max-width:52ch">From mobile apps in college to SAP integrations onsite in Qatar — scroll to follow the line.</p></div>
+<div class="chap" id="chap"></div></div>
+<div class="tl" id="tl"><div class="rail"></div><div class="fill" id="fill"></div></div>
+</div></section>
+
+<style>
+#work{background:var(--bg2)}
+.wh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.filt button{font:500 15px "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;transition:all .25s}
+.filt button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;perspective:1200px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;transition:transform .35s ease,border-color .3s;transform-style:preserve-3d;animation:pop .6s both}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.98)}}
+.pc:hover{border-color:#5a2a3b}
+.cov{height:170px;position:relative;background:radial-gradient(80% 90% at 70% 30%,#6d1434,#1a0c12 70%);border-radius:24px 24px 0 0;overflow:hidden}
+.cov svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.pc:hover .cov svg{transform:scale(1.08)}
+.cov em{position:absolute;left:16px;bottom:14px;font-style:normal;font-size:13px;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.pb{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pb h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.pb .meta{font-size:13px;color:var(--or);font-weight:600}
+.pb ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}.pb li{margin-bottom:4px}
+.pb .tags{margin-top:auto;padding-top:8px}
+</style>
+<section class="band" id="work"><div class="wrap">
+<div class="wh"><div class="rv"><p class="kick">Selected work</p><h2>Projects I've delivered</h2></div><div class="filt" id="filt"></div></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+.a{background:linear-gradient(160deg,#3a0d1f,#1a1015 60%);border:1px solid var(--line);border-radius:22px;padding:26px;transition:transform .3s}
+.a:hover{transform:translateY(-6px)}
+.a .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(255,90,31,.15);color:var(--or);font-size:20px;margin-bottom:18px}
+.a .n{font-size:13px;color:var(--or);font-weight:700}
+.a h3{font-size:20px;font-weight:700;margin:8px 0}
+.a p{margin:0;color:var(--mute);font-size:15px}
+</style>
+<section class="band" id="awards"><div class="wrap">
+<div class="rv"><p class="kick">Recognition</p><h2>Awards and appreciation</h2></div>
+<div class="aw">
+<div class="a rv spot"><div class="ic" aria-hidden="true">★</div><div class="n">S/4HANA go-live</div><h3>Star of the Month</h3><p>For delivering 200+ WRICEF objects with seamless CPI integrations at go-live.</p></div>
+<div class="a rv spot"><div class="ic" aria-hidden="true">◆</div><div class="n">Implementation go-live</div><h3>Surprise Spot Award</h3><p>From the SBU Head for a smooth, on-time go-live under tight timelines.</p></div>
+<div class="a rv spot"><div class="ic" aria-hidden="true">✦</div><div class="n">Onsite, Qatar</div><h3>Customer appreciation</h3><p>Formal recognition from the customer for ownership and responsiveness during critical moments.</p></div>
+<div class="a rv spot"><div class="ic" aria-hidden="true">●</div><div class="n">Onsite, Qatar</div><h3>Cultural Award nominee</h3><p>Nominated by my project manager for drive across ABAP, CPI APIs and Fiori work.</p></div>
+</div>
+</div></section>
+
+<style>
+#skills{background:var(--bg2)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:32px}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;grid-column:span 2}
+.sg.w{grid-column:span 4}.sg.w3{grid-column:span 3}
+.sg h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.sg p{margin:0 0 16px;color:var(--mute);font-size:14px}
+.sg .tags span{font-size:14px;padding:6px 12px;transition:background .2s,color .2s}
+.sg .tags span:hover{background:var(--or);color:#fff}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.flow b{font-size:13px;padding:8px 12px;border-radius:12px;background:#26161d;border:1px solid #3a2630}
+.flow i{font-style:normal;color:var(--or);animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.3}}
+.mtr{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:32px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.mtr h3{font-size:24px;font-weight:800}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+.ml{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:6px}.ml b{color:var(--or);white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:#2a1820;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--glow),var(--or));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.mtr.in .bar i{width:var(--v)}
+@media(max-width:860px){.mtr{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:minmax(0,1fr)}.bento{grid-template-columns:minmax(0,1fr)}.sg,.sg.w,.sg.w3{grid-column:auto}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<div class="rv"><p class="kick">Toolkit</p><h2>Skills and technologies</h2></div>
+<div class="bento" id="bento"></div>
+</div></section>
+
+<style>
+.os{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,64px);align-items:start}
+.os p.lead{color:var(--mute);font-size:17px;margin:16px 0 24px;max-width:46ch}
+.tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.tk svg{width:44px;height:44px;margin-bottom:10px}
+.tk b{display:block;font-size:16px}.tk small{color:var(--mute);font-size:13px}
+.cos{display:grid;gap:14px}
+.co2{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;transition:transform .3s,border-color .3s}
+.co2:hover{transform:translateX(6px);border-color:#5a2a3b}
+.co2 .lg{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;background:linear-gradient(140deg,#7a1238,#ff5a1f);color:#fff}
+.co2 h3{font-size:20px;font-weight:700}
+.co2 .r{color:var(--mute);font-size:14px;margin:2px 0 10px}
+@media(max-width:860px){.os{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tech{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="opensource"><div class="wrap os">
+<div class="rv"><p class="kick">Beyond SAP</p><h2>Open-source stack</h2>
+<p class="lead">Before SAP, I built web and mobile products with open-source JavaScript — and I still use it for side-by-side apps and APIs around SAP.</p>
+<div class="tech">
+<div class="tk spot"><svg viewBox="0 0 48 48" fill="none" stroke="#ff8a65" stroke-width="2"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="3" fill="#ff8a65"/></svg><b>React.js</b><small>Web front ends</small></div>
+<div class="tk spot"><svg viewBox="0 0 48 48" fill="none" stroke="#ff8a65" stroke-width="2"><rect x="14" y="4" width="20" height="40" rx="5"/><path d="M21 38h6"/><circle cx="24" cy="21" r="5"/></svg><b>React Native</b><small>iOS &amp; Android apps</small></div>
+<div class="tk spot"><svg viewBox="0 0 48 48" fill="none" stroke="#ff8a65" stroke-width="2"><path d="M24 4l17 10v20L24 44 7 34V14z"/><path d="M18 20v10l6 3 6-3v-6l-6-3"/></svg><b>Node.js</b><small>APIs &amp; back ends</small></div>
+</div></div>
+<div class="cos">
+<div class="co2 spot rv"><div class="lg" aria-hidden="true">P</div><div><h3>Plootus</h3><p class="r">Full Stack Developer · Internship · Feb 2021 – Nov 2021</p><div class="tags"><span>React.js</span><span>Node.js</span></div></div></div>
+<div class="co2 spot rv"><div class="lg" aria-hidden="true">E</div><div><h3>EduTekZila</h3><p class="r">Mobile Application Developer · Part-time · Oct 2020 – Mar 2021</p><div class="tags"><span>React Native</span><span>Node.js</span></div></div></div>
+<div class="co2 spot rv"><div class="lg" aria-hidden="true">C</div><div><h3>CariKture</h3><p class="r">Mobile Application Developer · Internship · Sep 2020 – Feb 2021</p><div class="tags"><span>React Native</span><span>React.js</span></div></div></div>
+</div>
+</div></section>
+
+<style>
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;transition:padding .3s}
+.row:hover{padding-left:8px}
+.row b{font-weight:700}.row small{display:block;color:var(--mute);font-size:14px}
+.row .r{color:var(--or);font-weight:600;white-space:nowrap;font-size:15px}
+@media(max-width:760px){.ed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="edu"><div class="wrap ed">
+<div class="rv"><p class="kick">Education</p><h2 style="margin-bottom:20px">Where I learned</h2>
+<div class="row"><div><b>Chennai Institute of Technology</b><small>Bachelor's degree, Computer Science · 2018 – 2022</small></div><span class="r">8.98 CGPA</span></div>
+<div class="row"><div><b>ARLM Matriculation Hr. Sec. School</b><small>12th, Computer Science · 2018</small></div><span class="r">86.9%</span></div>
+<div class="row"><div><b>St. Joseph's Matriculation Hr. Sec. School</b><small>10th standard · 2016</small></div><span class="r">94.4%</span></div>
+</div>
+<div class="rv"><p class="kick">Certifications</p><h2 style="margin-bottom:20px">Always learning</h2>
+<div class="row"><div><b>Claude with Google Vertex AI</b><small>Anthropic models on Google Cloud</small></div><span class="r">2026</span></div>
+<div class="row"><div><b>AI For Everyone</b><small>DeepLearning.AI</small></div><span class="r">2025</span></div>
+<div class="row"><div><b>GDG Cloud Workshop</b><small>GDG Cloud New Delhi</small></div><span class="r">2021</span></div>
+<div class="row"><div><b>React Native</b><small>Udemy</small></div><span class="r">2020</span></div>
+<div class="row"><div><b>Android App Development Workshop</b><small>IIT Madras (Saarang)</small></div><span class="r">2019</span></div>
+</div>
+</div></section>
+
+<style>
+.cta{position:relative;overflow:hidden;border-radius:36px;padding:clamp(48px,8vw,100px) clamp(24px,5vw,64px);text-align:center;background:radial-gradient(70% 120% at 50% 0%,#a3164a,#3a0a1d 60%,#160a0f);border:1px solid #4a1a2c}
+.cta::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,rgba(255,90,31,.18),transparent 30%);animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(40px,7vw,84px);margin:8px 0 18px}
+.cta p{color:#e6d6dc;max-width:52ch;margin:0 auto 28px}
+.cl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{padding:28px max(5vw,16px) 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
+footer a{color:var(--mute);text-decoration:none}footer a:hover{color:#fff}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<div class="cta rv">
+<p class="kick" style="color:#ffb199">Say hello</p>
+<h2>Let's connect</h2>
+<p>Always happy to talk SAP integration, ABAP, UI5 and BTP with fellow developers and consultants. From Cuddalore, Tamil Nadu — currently working onsite in Qatar.</p>
+<div class="cl"><a class="pill o mag" href="https://www.linkedin.com/in/mohan-raj-m-21a73a19b">Connect on LinkedIn <i aria-hidden="true">↗</i></a><a class="pill mag" href="https://github.com/Mohan-Raj-M">GitHub <i aria-hidden="true">↗</i></a></div>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Mohan Raj M · SAP Full Stack Developer</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+
+/* marquee */
+const tech=["SAP CPI","SAP PI/PO","Groovy","ZATCA","Qatar GTA","SuccessFactors","ABAP","RAP","CDS","AMDP","OData","SAPUI5","Fiori","BTP MDK","Adobe Forms","Workflow"];
+$('mq').innerHTML=[...tech,...tech].map((t,i)=>`<span>${t}</span><em>✦</em>`).join('');
+
+/* journey */
+const J=[
+{y:"2026",w:"Jan 2026 — Present",now:1,t:"Senior SAP Technical Consultant",c:"KaarTech",l:"Doha, Qatar · On-site",h:"Leading a PI/PO to SAP CPI migration for a national transport company",b:["Rebuilt PI/PO interfaces as CPI iFlows with Groovy, mappings and exception handling","New CPI REST APIs for PM, HR, MM and SD, plus Qatar GTA e-invoicing"],x:["SAP CPI","PI/PO","ABAP","RAP","UI5"]},
+{y:"2025",w:"Aug 2025 — Sep 2025",t:"MDK Mobile App Development",c:"KaarTech",l:"Chennai, India",h:"Mobile apps on SAP BTP for field users, built with the Mobile Development Kit",b:["MDK pages, actions, rules and validations in Business Application Studio","S/4HANA OData via SAP Mobile Services with online/offline sync","Destinations and auth in BTP; deployed and tested on iOS and Android"],x:["SAP BTP","MDK","Mobile Services","OData"]},
+{y:"2023",w:"Jun 2023 — Jul 2025",t:"Integration & S/4HANA Implementations",c:"KaarTech",l:"Chennai, India",h:"45+ custom WRICEF objects and 10+ CPI iFlows on one implementation",b:["Ariba, Syncron, e-commerce and ZATCA-portal integrations on CPI","SuccessFactors ↔ S/4HANA iFlows for an energy company in Oman","PI/PO to CPI migration assessment for an oil & gas company"],x:["SAP CPI","SuccessFactors","Workflow","CDS","AMDP","UI5"]},
+{y:"2021",w:"Feb 2021 — Jan 2022",t:"S/4HANA Implementation · Public Sector",c:"KaarTech",l:"Chennai, India · UAE client",h:"First S/4HANA implementation across SD, FICO, MM, HCM and EHSM",b:["CDS views and OData services for UI5 apps, sales data and collection upload","Classical workflows for incident management and risk assessment","Fixed OData performance in finance posting and clock-in/out issues via CDS extensions","Custom fields in Fiori Elements, machine risk reports, audit forms and SOAP integrations"],x:["ABAP","CDS","OData","Workflow","UI5","SOAP"]},
+{y:"2020",w:"Apr 2020 — Feb 2021",t:"Internships · SAP & Full Stack",c:"KaarTech · Plootus · EduTekZila · CariKture",l:"Chennai / Remote",h:"Built 7 SAP-connected portals while still in college",b:["Employee, customer and vendor portals in Angular + Node via SAP PO","Maintenance, shop-floor, EHSM and quality apps in UI5 + OData","React and React Native apps for startups"],x:["Angular","Node.js","UI5","React Native"]}
+];
+$('tl').insertAdjacentHTML('beforeend',J.map((j,i)=>`<div class="st" id="st${i}"><div class="dot"></div><div class="yr" aria-hidden="true">${j.y}</div><article class="jc spot"><div class="cob head">${j.c.startsWith('KaarTech')?'<span class="kt"><img src="kt-mark.png" alt="KaarTech logo"></span>':''}<div><b>${j.c}</b><small>${j.l}</small></div>${j.now?'<span class="now">● Current</span>':''}</div><div class="top"><span class="when">${j.w}</span><span class="no">${String(i+1).padStart(2,'0')}</span></div><h3>${j.t}</h3><div class="hl"><i aria-hidden="true">✦</i><span>${j.h}</span></div><ul>${j.b.map(v=>`<li>${v}</li>`).join('')}</ul><div class="tags">${j.x.map(v=>`<span>${v}</span>`).join('')}</div></article></div>`).join(''));
+const chaps=[["Doha",0],["MDK Mobile",1],["Implementations",2],["First project",3],["Internships",4]];
+$('chap').innerHTML=chaps.map(([n,i])=>`<a href="#st${i}" data-i="${i}">${n}</a>`).join('');
+
+/* projects */
+const cover=(k)=>{const s={cpi:'<g stroke="#ff8a65" stroke-width="2" fill="none"><circle cx="70" cy="85" r="18"/><circle cx="230" cy="55" r="14"/><circle cx="240" cy="120" r="14"/><path d="M88 85 C150 85 160 55 216 55M88 85 C150 85 160 120 226 120" stroke-dasharray="5 6"/></g>',
+abap:'<g fill="none" stroke="#ff8a65" stroke-width="2"><rect x="40" y="40" width="220" height="90" rx="10"/><path d="M60 64h90M60 84h140M60 104h70"/><path d="M215 70l-14 15 14 15"/></g>',
+mobile:'<g fill="none" stroke="#ff8a65" stroke-width="2"><rect x="120" y="22" width="70" height="126" rx="12"/><circle cx="155" cy="70" r="14"/><path d="M135 110h40M145 124h20M155 56v-6"/></g>',
+web:'<g fill="none" stroke="#ff8a65" stroke-width="2"><circle cx="150" cy="85" r="46"/><path d="M104 85h92M150 39c-22 28-22 64 0 92M150 39c22 28 22 64 0 92"/></g>',
+ui:'<g fill="none" stroke="#ff8a65" stroke-width="2"><rect x="40" y="34" width="220" height="104" rx="10"/><path d="M40 56h220"/><rect x="56" y="70" width="56" height="52" rx="6"/><rect x="122" y="70" width="56" height="52" rx="6"/><rect x="188" y="70" width="56" height="52" rx="6"/></g>'};return `<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">${s[k]}</svg>`};
+const P=[
+{c:"Integration",cv:"cpi",l:"Transport · Qatar",t:"PI/PO to SAP CPI migration",m:"Jan 2026 – Present · Onsite, Doha",b:["Migrated PI/PO interfaces to CPI iFlows with Groovy and exception sub-processes","REST APIs for maintenance, HR, procurement and sales","Qatar GTA e-invoicing: UBL, signing and live clearance","SuccessFactors EC ↔ SAP HCM replication"],x:["SAP CPI","PI/PO","Groovy","XSD"]},
+{c:"S/4HANA",cv:"abap",l:"Transport · Qatar",t:"ABAP services & Fiori apps",m:"Jan 2026 – Present · Onsite, Doha",b:["API-ready HR workflow triggers (leave, disciplinary)","Adobe Form PDFs via RAP custom entity","Overtime Fiori app and Excel-vs-SAP UI5 dashboard"],x:["ABAP","RAP","Adobe Forms","UI5"]},
+{c:"Integration",cv:"cpi",l:"S/4HANA · Saudi e-invoicing",t:"ZATCA Phase 2 & Clean Core RAP",m:"Oct – Dec 2025 · Integration Developer",b:["UBL 2.1 XML, hashing, signing, B2B clearance and B2C reporting","REST / OData / SOAP connections with OAuth2 and certificates","RAP apps on ABAP Cloud with Fiori Elements UIs"],x:["SAP CPI","ZATCA","RAP","Fiori Elements"]},
+{c:"Mobile & Apps",cv:"mobile",l:"SAP BTP · UAE",t:"BTP MDK field apps",m:"Aug – Sep 2025 · Technical Consultant",b:["Mobile apps in Business Application Studio","Online/offline sync with S/4HANA OData via Mobile Services","Deployed and tested on iOS and Android"],x:["BTP MDK","Mobile Services","OData"]},
+{c:"S/4HANA",cv:"abap",l:"Multi-industry group · GCC",t:"S/4HANA implementation — integrations & WRICEF",m:"Apr 2024 – Jul 2025 · Technical Consultant",b:["10+ CPI iFlows for an e-commerce store; Syncron SFTP and Ariba OAuth flows","ZATCA-portal e-invoice integration from IDoc","45+ WRICEF objects, flexible workflows, CDS & AMDP tuning","UI5 equipment history and service order app"],x:["SAP CPI","ABAP","Workflow","CDS","UI5"]},
+{c:"Integration",cv:"cpi",l:"Energy · Oman",t:"SuccessFactors integration & S/4HANA",m:"Nov 2023 – Mar 2024 · Technical Consultant",b:["Custom SF ↔ S/4HANA iFlows for employee, org and payroll data","Value mapping, content enricher, routing, OAuth and certificates","CDS-based ageing reports; UI5 list reports and Fiori apps"],x:["SAP CPI","SuccessFactors","CDS","UI5"]},
+{c:"Integration",cv:"ui",l:"Oil & gas · Oman",t:"PI/PO to CPI migration assessment",m:"Jun – Oct 2023 · Technical Consultant",b:["Assessed File, SOAP, RFC, IDoc and REST interfaces for CPI","Interface inventory, complexity analysis and effort estimates","Mapped ESR, UDFs and adapter modules to CPI artifacts"],x:["PI/PO","SAP CPI","Assessment"]},
+{c:"Integration",cv:"cpi",l:"Airport services · Bahrain",t:"PI/PO & SuccessFactors integration",m:"Sep 2022 – May 2023 · Technical Consultant",b:["IBM Maximo ↔ SAP master data on PI/PO","FI posting and IDoc GL interfaces; SLD setup","SF leave, travel, time and payroll iFlows into S/4HANA"],x:["PI/PO","SAP CPI","IDoc","SuccessFactors"]},
+{c:"Integration",cv:"cpi",l:"Banking · Qatar",t:"PI/PO & CPI support",m:"Feb – Aug 2022 · Technical Consultant",b:["Bank transaction interface and FTP adapter flows","Sync and async employee data to third parties","Groovy transformations and EC replication fixes"],x:["PI/PO","SAP CPI","Groovy"]},
+{c:"S/4HANA",cv:"abap",l:"Public sector · UAE",t:"S/4HANA implementation — ABAP",m:"Feb 2021 – Jan 2022 · Technical Consultant",b:["CDS views and OData services for UI5 apps","Classical workflows for incident and risk assessment","Custom fields in Fiori Elements via CDS; SOAP integrations"],x:["ABAP","CDS","OData","Workflow"]},
+{c:"Mobile & Apps",cv:"web",l:"Internship · 2020",t:"7 SAP-connected portals",m:"Apr 2020 – Feb 2021 · Intern",b:["Employee, customer and vendor portals — Angular + Node via SAP PO","Maintenance, shop-floor, EHSM and quality apps — UI5 + OData"],x:["Angular","Node.js","UI5","OData"]}
+];
+const cats=["All",...new Set(P.map(p=>p.c))];let cur="All";
+const rp=()=>{$('grid').innerHTML=P.filter(p=>cur==="All"||p.c===cur).map((p,i)=>`<article class="pc spot tilt" style="animation-delay:${i*60}ms"><div class="cov">${cover(p.cv)}<em>${p.l}</em></div><div class="pb"><div class="meta">${p.m}</div><h3>${p.t}</h3><ul>${p.b.map(v=>`<li>${v}</li>`).join('')}</ul><div class="tags">${p.x.map(v=>`<span>${v}</span>`).join('')}</div></div></article>`).join('');
+$('filt').innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')};
+$('filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;rp()}});rp();
+
+/* skills bento */
+const S=[
+{k:"w",t:"Integration",p:"PI/PO, CPI and the migration between them.",f:1,x:["SAP CPI","SAP PI/PO","PI/PO → CPI Migration","Groovy","XSLT & Message Mapping","IDoc","RFC","SOAP / REST / OData","SFTP","OAuth2 & Certificates"]},
+{t:"E-invoicing",p:"National mandates, end to end.",x:["ZATCA Phase 2","Qatar GTA","UBL 2.1","Signing & Clearance"]},
+{t:"SAP core",p:"Clean, HANA-optimised ABAP.",x:["ABAP","ABAP on HANA","CDS Views","AMDP","RAP (Clean Core)","BAPI & BDC","User-Exits & BADI","HR ABAP"]},
+{t:"Workflow & forms",p:"Approvals that run themselves.",x:["Flexible Workflow","Classical Workflow","Adobe Forms","Smart Forms"]},
+{t:"UI & mobile",p:"Fiori and offline-ready apps.",x:["SAPUI5","SAP Fiori","Fiori Elements","OData","SAP BTP MDK","Mobile Services"]},
+{k:"w",t:"Platforms & modules",p:"Technical depth with functional understanding.",x:["S/4HANA","S/4HANA Cloud","SAP BTP","SuccessFactors EC","SD","MM","FI","HCM","PM","CM","EWM","DBM"]}
+];
+$('bento').innerHTML=S.map(s=>`<div class="sg spot rv ${s.k||''}"><h3>${s.t}</h3><p>${s.p}</p>${s.f?'<div class="flow" aria-hidden="true"><b>S/4HANA</b><i>→</i><b>SAP CPI</b><i>→</i><b>Partner APIs</b><i>→</i><b>Fiori / Mobile</b></div>':''}<div class="tags">${s.x.map(v=>`<span>${v}</span>`).join('')}</div></div>`).join('');
+$('yr').textContent=new Date().getFullYear();
+
+/* reveal + counters */
+const count=(el)=>{const n=+el.dataset.n,suf=el.dataset.s??'+';if(still){el.textContent=n+suf;return}const t0=performance.now();const tick=(t)=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(n*e)+(p===1?suf:'');if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const rvs=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!still){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('[data-n]');if(b)count(b);io.unobserve(e.target)}}),{threshold:.15});rvs.forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)})}
+else{rvs.forEach(el=>{el.classList.add('in');const b=el.querySelector('[data-n]');if(b)count(b)})}
+
+/* typed */
+const roles=["PI/PO · CPI · ABAP · UI5","PI/PO to CPI Migration","E-invoicing: ZATCA & Qatar GTA","RAP · Clean Core · BTP MDK"];
+if(!still){let ri=0,ci=roles[0].length,del=true;const ty=$('typed');const tk=()=>{if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;ty.textContent=roles[ri];return setTimeout(tk,1800)}}ty.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(tk,del?35:70)};setTimeout(tk,2400)}
+
+/* pointer effects */
+document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('.spot');if(s){const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')}
+if(fine&&!still){const g=$('glow');g.style.opacity='1';g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'}},{passive:true});
+if(fine&&!still){
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.tilt');document.querySelectorAll('.tilt').forEach(t=>{if(t!==c)t.style.transform=''});if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`}},{passive:true});
+document.querySelectorAll('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});m.addEventListener('pointerleave',()=>{m.style.transform=''})})}
+
+/* menu */
+const sheet=$('sheet');const setM=o=>{sheet.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',String(o));document.body.style.overflow=o?'hidden':''};
+$('menu').addEventListener('click',()=>setM(true));$('close').addEventListener('click',()=>setM(false));sheet.addEventListener('click',e=>{if(e.target.tagName==='A')setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+
+/* hero canvas */
+const cv=$('core'),ctx=cv.getContext('2d'),hero=$('top'),hx=$('hx');
+const N=420,pts=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=i*2.39996;pts.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+let W=0,H=0,prog=0,t=0,mx=0,my=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const rig=$('rig');const pose=()=>{rig.style.transform=`translateX(-50%) translateY(${prog*-60}px) scale(${1+prog*.08}) rotateY(${mx*14}deg) rotateX(${-my*8}deg)`};
+hero.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!still)pose()},{passive:true});
+const draw=()=>{ctx.clearRect(0,0,W,H);const mob=W<760,cx=W*.5,cy=mob?H*.5:H*.44,R=Math.min(W,H)*.36*(1+prog*.35);
+const a=t*.0003+prog*3.2+mx*.6,b=.35+prog*.6+my*.4,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),sp=prog*.5;
+const pr=pts.map(([x,y,z],i)=>{let X=x*ca+z*sa,Z=-x*sa+z*ca,Y=y*cb-Z*sb;Z=y*sb+Z*cb;const e=1+sp*((i%7)/7),s=1/(1.9-Z*.6);return[cx+X*R*e*s*1.4,cy+Y*R*e*s*1.4,Z]});
+ctx.lineWidth=1;for(let i=0;i<N;i+=3){const p=pr[i],q=pr[(i*7+11)%N];if(p[2]>0&&q[2]>0){ctx.strokeStyle=`rgba(255,110,140,${.08+p[2]*.12})`;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}}
+for(const[x,y,z]of pr){const al=.25+(z+1)*.37;ctx.fillStyle=z>.55?`rgba(255,150,100,${al})`:`rgba(255,${120+z*60|0},${160+z*40|0},${al})`;ctx.beginPath();ctx.arc(x,y,1.1+(z+1)*1.2,0,6.283);ctx.fill()}
+const k=(t*.00025)%1;ctx.fillStyle='#ff5a1f';ctx.shadowColor='#ff5a1f';ctx.shadowBlur=14;for(let j=0;j<6;j++){const p=pr[(j*67+(k*N|0))%N];if(p[2]>0){ctx.beginPath();ctx.arc(p[0],p[1],3.2,0,6.283);ctx.fill()}}ctx.shadowBlur=0};
+
+/* scroll: hero, progress bar, nav, journey line */
+const tl=$('tl'),fill=$('fill'),sts=[...document.querySelectorAll('.st')],chapA=[...document.querySelectorAll('#chap a')],navA=[...document.querySelectorAll('#links a')];
+const secs=navA.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{const r=hero.getBoundingClientRect(),span=hero.offsetHeight-innerHeight;prog=Math.min(1,Math.max(0,-r.top/span));hx.style.opacity=String(1-Math.max(0,prog-.55)*2.2);if(!still)pose();
+$('nav').classList.toggle('s',scrollY>40);
+const max=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${max>0?scrollY/max:0})`;
+const tr=tl.getBoundingClientRect(),trig=innerHeight*.55,p=Math.min(1,Math.max(0,(trig-tr.top)/tr.height));fill.style.height=(p*100)+'%';
+let last=-1;sts.forEach((s,i)=>{const on=s.getBoundingClientRect().top<trig;s.classList.toggle('on',on||still);if(on)last=i});
+chapA.forEach(a=>a.classList.toggle('on',+a.dataset.i===last));
+let act=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)act=i});navA.forEach((a,i)=>a.classList.toggle('on',i===act));
+if(still)draw()};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+if(still){draw()}else{const loop=ts=>{t=ts;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
